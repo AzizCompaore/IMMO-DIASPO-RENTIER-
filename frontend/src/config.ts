@@ -4,8 +4,8 @@ const v = (x: string | undefined) => (x ?? "").trim();
 export const CONFIG = {
   apiBase: v(import.meta.env.VITE_API_BASE) || "/api/v1",
   demoMode: v(import.meta.env.VITE_DEMO_MODE).toLowerCase() === "true",
-  logoUrl: `${import.meta.env.BASE_URL}images/Logo%20Uriel%20Groupe.webp`,
-  videoUrl: v(import.meta.env.VITE_VIDEO_URL),
+  logoUrl: `${import.meta.env.BASE_URL}images/LOGO%20Uriel%20groupe.jpg`,
+  videoUrl: v(import.meta.env.VITE_VIDEO_URL) || `${import.meta.env.BASE_URL}images/video%20premi%C3%A8re%20page.mp4`,
   thankYouVideoUrl: v(import.meta.env.VITE_THANKYOU_VIDEO_URL) || `${import.meta.env.BASE_URL}images/VIDEO%20derni%C3%A8re%20page.mp4`,
   whatsappGroupUrl: v(import.meta.env.VITE_WHATSAPP_GROUP_URL),
   legalUrl: v(import.meta.env.VITE_LEGAL_URL),

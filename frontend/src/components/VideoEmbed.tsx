@@ -29,7 +29,7 @@ export default function VideoEmbed({ url, title, fallback }: { url: string; titl
     <div ref={slotRef} className="video-player-slot">
       <div className={`video-player-surface${floating ? " is-floating" : ""}`}>
         {isVideo ? (
-          <video ref={videoRef} src={src} controls playsInline preload="metadata" title={title}
+          <video ref={videoRef} src={src} controls autoPlay muted playsInline preload="auto" title={title}
             onPlay={() => { setPlaying(true); setDismissed(false); }}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)} />

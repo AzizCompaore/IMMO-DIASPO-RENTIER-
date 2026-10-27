@@ -1,1 +1,2 @@
 frontend/public/images/VIDEO[[:space:]]dernière[[:space:]]page.mp4 filter=lfs diff=lfs merge=lfs -text
+frontend/public/images/video[[:space:]]première[[:space:]]page.mp4 filter=lfs diff=lfs merge=lfs -text

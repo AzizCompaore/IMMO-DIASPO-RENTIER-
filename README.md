@@ -14,6 +14,28 @@ cd ../frontend && npm install && npm run dev   # http://localhost:5173 (admin : 
 ```
 Détection d'abandon (hors Docker) : planifier `python manage.py mark_abandoned` toutes les 5 minutes.
 
+### Windows (PowerShell)
+
+Dans un premier terminal, depuis la racine du dépôt :
+```powershell
+Set-Location backend
+$env:DJANGO_DEBUG = "1"
+$env:DB_ENGINE = "sqlite"
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py setup_roles
+python manage.py runserver 127.0.0.1:8001
+```
+
+Dans un second terminal, depuis la racine du dépôt :
+```powershell
+Set-Location frontend
+$env:VITE_API_PROXY_TARGET = "http://127.0.0.1:8001"
+npm install
+npm run dev
+```
+Ouvrir http://localhost:5173. Le port `8001` évite un conflit si un autre serveur utilise déjà `8000` ; si `8000` est libre, lancer Django sur `8000` et omettre `VITE_API_PROXY_TARGET`. Pour créer un compte administrateur, exécuter `python manage.py createsuperuser` dans un terminal placé dans `backend` avec les variables Django définies.
+
 ## Déploiement Docker
 ```bash
 cp .env.example .env     # remplir secrets et URLs

@@ -43,7 +43,7 @@ export default function ThankYou() {
         </div></section>
         <section className="closing container"><div className="banner"><h2>Votre projet immobilier avance. Ne manquez pas la prochaine étape.</h2><p>Rejoignez dès maintenant notre groupe WhatsApp d'accueil pour poursuivre votre parcours.</p><Whatsapp /></div></section>
       </main>
-      <footer className="footer"><div className="container"><span>© 2026 IMMO DIASPO RENTIER · CAP.AFRIK / CAP.225</span><nav aria-label="Liens légaux"><LegalLink href={CONFIG.legalUrl}>Mentions légales</LegalLink><LegalLink href={CONFIG.privacyUrl}>Confidentialité</LegalLink></nav></div></footer>
+      <footer className="footer"><div className="container"><span>© 2026 Uriel Group / IMMO DIASPO RENTIER · Tous droits réservés.</span><nav aria-label="Liens légaux"><LegalLink href={CONFIG.legalUrl}>Mentions légales</LegalLink><LegalLink href={CONFIG.privacyUrl}>Confidentialité</LegalLink></nav></div></footer>
     </div>
   );
 }

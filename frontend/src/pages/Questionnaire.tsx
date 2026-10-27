@@ -111,7 +111,7 @@ export default function Questionnaire() {
                   <div className="field">
                     {CONFIG.demoMode
                       ? <p className="privacy">En production, l’envoi d’une demande nécessite votre consentement. Aucun consentement n’est demandé ni conservé en mode aperçu.</p>
-                      : <label className="choice"><input type="checkbox" checked={a.consent === true} onChange={(e) => set("consent", e.target.checked)} /><span>J'accepte d'être recontacté(e) au sujet de ma demande et j'ai pris connaissance des informations relatives au traitement de mes données.</span></label>}
+                      : <label className="choice consent-choice"><input type="checkbox" checked={a.consent === true} onChange={(e) => set("consent", e.target.checked)} /><span>J'accepte d'être recontacté(e) au sujet de ma demande et j'ai pris connaissance des informations relatives au traitement de mes données.</span></label>}
                     {fe.consent && <p className="field-err" role="alert">{fe.consent}</p>}
                   </div>
                   <p className="privacy">{CONFIG.demoMode
@@ -137,7 +137,7 @@ export default function Questionnaire() {
           </aside>
         </div>
       </main>
-      <footer>© 2026 IMMO DIASPO RENTIER · <Link to="/">Retour à l'accueil</Link></footer>
+      <footer>© 2026 Uriel Group / IMMO DIASPO RENTIER · Tous droits réservés. · <Link to="/">Retour à l'accueil</Link></footer>
     </div>
   );
 }

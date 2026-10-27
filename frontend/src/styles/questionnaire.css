@@ -46,6 +46,13 @@
 .qn .choice span{display:flex;min-height:51px;align-items:center;padding:11px 14px;border:1.5px solid #e6d9cd;border-radius:11px;font-size:14px;background:#fff;transition:.15s}
 .qn .choice input:checked+span{border-color:var(--terra);background:#fff2ed;color:var(--brown);font-weight:700}
 .qn .choice input:focus-visible+span{outline:3px solid #e6aa97}
+.qn .choice.consent-choice{display:flex;align-items:center;padding:12px 14px;border:1.5px solid #e6d9cd;border-radius:11px;background:#fff;transition:.15s}
+.qn .choice.consent-choice:hover{border-color:var(--terra);background:#fff8f5}
+.qn .choice.consent-choice:focus-within{outline:3px solid #e6aa97;outline-offset:2px}
+.qn .choice.consent-choice input{position:static;inset:auto;opacity:1;width:22px;height:22px;flex:0 0 22px;margin:0 12px 0 0;accent-color:var(--terra);cursor:pointer}
+.qn .choice.consent-choice span{min-height:0;padding:0;border:0;border-radius:0;background:transparent}
+.qn .choice.consent-choice input:checked+span{border:0;background:transparent;color:var(--brown);font-weight:700}
+.qn .choice.consent-choice input:focus-visible+span{outline:0}
 .qn .text-input,.qn select{width:100%;border:1.5px solid #e6d9cd;border-radius:10px;padding:14px;font:inherit;background:#fff;color:var(--ink)}
 .qn .text-input:focus,.qn select:focus{outline:2px solid #e8ad9b;border-color:var(--terra)}
 .qn .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}

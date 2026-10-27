@@ -89,7 +89,7 @@ export default function Landing() {
       </main>
 
       <footer className="footer"><div className="wrap foot-inner">
-        <div><div className="brand-name">IMMO DIASPO RENTIER</div><p>Une solution destinée aux membres de la diaspora souhaitant investir en Côte d'Ivoire.</p><p>© 2026 CAP.AFRIK / CAP.225 · Tous droits réservés.</p></div>
+        <div><div className="brand-name">IMMO DIASPO RENTIER</div><p>Une solution destinée aux membres de la diaspora souhaitant investir en Côte d'Ivoire.</p><p>© 2026 Uriel Group / IMMO DIASPO RENTIER · Tous droits réservés.</p></div>
         <nav className="foot-links" aria-label="Informations légales">
           <LegalLink href={CONFIG.legalUrl}>Mentions légales</LegalLink>
           <LegalLink href={CONFIG.privacyUrl}>Politique de confidentialité</LegalLink>
