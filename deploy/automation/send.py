@@ -29,7 +29,7 @@ def main():
         print('Sending tested revision '+revision+' for '+app,flush=True)
         command=['ssh','-T','-i',str(key),'-o','IdentitiesOnly=yes','-o','BatchMode=yes',
                  '-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(hosts),
-                 '-o','ConnectTimeout=20','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=4',
+                 '-o','ConnectionAttempts=3','-o','ConnectTimeout=20','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=4',
                  'uriel-'+app+'-deploy@179.198.220.251','deploy']
         process=subprocess.Popen(command,stdin=subprocess.PIPE)
         try:
