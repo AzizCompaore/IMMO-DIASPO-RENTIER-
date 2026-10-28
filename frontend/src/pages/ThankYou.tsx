@@ -6,6 +6,7 @@ import "../styles/thankyou.css";
 
 function Whatsapp() {
   const ok = isWhatsappUrl(CONFIG.whatsappGroupUrl);
+  if (!ok) return null;
   return (
     <a className="btn whatsapp-link" href={ok ? CONFIG.whatsappGroupUrl : "#"} {...(ok ? { target: "_blank", rel: "noopener noreferrer" } : { onClick: (e) => { e.preventDefault(); alert("Le lien du groupe WhatsApp sera disponible prochainement."); } })}>
       Rejoindre le groupe WhatsApp <span aria-hidden="true">→</span>
@@ -31,17 +32,17 @@ export default function ThankYou() {
               fallback={<div className="video-placeholder"><span className="play" aria-hidden="true">▶</span><span>Vidéo de remerciement et prochaines étapes</span></div>} />
           </div>
           <Whatsapp />
-          <p className="note">Rejoignez notre espace d'accueil pour recevoir les informations nécessaires à la suite de votre démarche.</p>
+          <p className="note">{isWhatsappUrl(CONFIG.whatsappGroupUrl) ? "Rejoignez notre espace d'accueil pour recevoir les informations nécessaires à la suite de votre démarche." : "Notre équipe dispose maintenant de votre demande pour préparer la suite de votre démarche."}</p>
         </section>
         <section className="steps-section" aria-labelledby="steps-title"><div className="container">
           <p className="eyebrow">Les prochaines étapes</p><h2 id="steps-title">Que se passe-t-il maintenant ?</h2>
           <div className="steps">
-            <article className="step"><div className="step-top">{svg(<><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-4-.9L3 20l1.4-4.7A8 8 0 1 1 20 11.5Z" /><path d="M8 10h8M8 13h5" /></>)}<span className="number">01</span></div><h3>Rejoignez le groupe WhatsApp</h3><p>Accédez à notre espace d'accueil et recevez les premières informations sur votre démarche.</p></article>
+            <article className="step"><div className="step-top">{svg(<><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-4-.9L3 20l1.4-4.7A8 8 0 1 1 20 11.5Z" /><path d="M8 10h8M8 13h5" /></>)}<span className="number">01</span></div><h3>{isWhatsappUrl(CONFIG.whatsappGroupUrl) ? "Rejoignez le groupe WhatsApp" : "Votre demande est enregistrée"}</h3><p>{isWhatsappUrl(CONFIG.whatsappGroupUrl) ? "Accédez à notre espace d’accueil et recevez les premières informations sur votre démarche." : "Notre équipe peut consulter les informations que vous avez transmises."}</p></article>
             <article className="step"><div className="step-top">{svg(<><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></>)}<span className="number">02</span></div><h3>Échangez avec notre conseillère</h3><p>Une conseillère vous contacte individuellement et vous aide à organiser votre rendez-vous.</p></article>
             <article className="step"><div className="step-top">{svg(<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18m-12 6 2 2 4-4" /></>)}<span className="number">03</span></div><h3>Rencontrez un conseiller financier</h3><p>Réservez votre entretien pour analyser votre situation et évaluer la faisabilité de votre projet.</p></article>
           </div>
         </div></section>
-        <section className="closing container"><div className="banner"><h2>Votre projet immobilier avance. Ne manquez pas la prochaine étape.</h2><p>Rejoignez dès maintenant notre groupe WhatsApp d'accueil pour poursuivre votre parcours.</p><Whatsapp /></div></section>
+        {isWhatsappUrl(CONFIG.whatsappGroupUrl) && <section className="closing container"><div className="banner"><h2>Votre projet immobilier avance. Ne manquez pas la prochaine étape.</h2><p>Rejoignez dès maintenant notre groupe WhatsApp d'accueil pour poursuivre votre parcours.</p><Whatsapp /></div></section>}
       </main>
       <footer className="footer"><div className="container"><span>© 2026 Uriel Group / IMMO DIASPO RENTIER · Tous droits réservés.</span><nav aria-label="Liens légaux"><LegalLink href={CONFIG.legalUrl}>Mentions légales</LegalLink><LegalLink href={CONFIG.privacyUrl}>Confidentialité</LegalLink></nav></div></footer>
     </div>

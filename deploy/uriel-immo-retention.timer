@@ -1,0 +1,7 @@
+[Unit]
+Description=IMMO DIASPO retention schedule
+[Timer]
+OnCalendar=*-*-* 01:45:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target

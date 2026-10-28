@@ -1,0 +1,9 @@
+[Unit]
+Description=IMMO DIASPO abandoned
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec uriel-immo-backend-1 python manage.py mark_abandoned
+UMask=0077
+Nice=10

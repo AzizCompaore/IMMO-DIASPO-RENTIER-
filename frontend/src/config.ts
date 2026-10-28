@@ -8,9 +8,9 @@ export const CONFIG = {
   videoUrl: v(import.meta.env.VITE_VIDEO_URL) || `${import.meta.env.BASE_URL}images/video%20premi%C3%A8re%20page.mp4`,
   thankYouVideoUrl: v(import.meta.env.VITE_THANKYOU_VIDEO_URL) || `${import.meta.env.BASE_URL}images/VIDEO%20derni%C3%A8re%20page.mp4`,
   whatsappGroupUrl: v(import.meta.env.VITE_WHATSAPP_GROUP_URL),
-  legalUrl: v(import.meta.env.VITE_LEGAL_URL),
-  privacyUrl: v(import.meta.env.VITE_PRIVACY_URL),
-  termsUrl: v(import.meta.env.VITE_TERMS_URL),
+  legalUrl: v(import.meta.env.VITE_LEGAL_URL) || "/mentions-legales",
+  privacyUrl: v(import.meta.env.VITE_PRIVACY_URL) || "/confidentialite",
+  termsUrl: v(import.meta.env.VITE_TERMS_URL) || "/conditions-utilisation",
   questionnairePath: "/questionnaire",
 };
 

@@ -11,7 +11,7 @@ export async function request<T>(path: string, opts: { method?: string; body?: u
   const method = opts.method ?? "GET";
   const headers: Record<string, string> = { Accept: "application/json", ...opts.headers };
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
-  if (method !== "GET") { const t = cookie("csrftoken"); if (t) headers["X-CSRFToken"] = decodeURIComponent(t); }
+  if (method !== "GET") { const t = cookie("uriel_immo_csrf") || cookie("csrftoken"); if (t) headers["X-CSRFToken"] = decodeURIComponent(t); }
   let res: Response;
   try {
     res = await fetch(CONFIG.apiBase + path, { method, headers, credentials: "same-origin", body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined });

@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+.env
+.env.*
+!.env.example
+backend/.env*
+**/__pycache__
+**/.venv
+**/db.sqlite3
+backend/media
+backend/staticfiles

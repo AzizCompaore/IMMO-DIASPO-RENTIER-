@@ -6,6 +6,7 @@ import Login from "./pages/admin/Login";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import SessionDetail from "./pages/admin/SessionDetail";
+import Legal from "./pages/Legal";
 
 export default function App() {
   return (
@@ -13,6 +14,9 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/questionnaire" element={<Questionnaire />} />
       <Route path="/merci" element={<ThankYou />} />
+      <Route path="/mentions-legales" element={<Legal page="mentions" />} />
+      <Route path="/confidentialite" element={<Legal page="privacy" />} />
+      <Route path="/conditions-utilisation" element={<Legal page="terms" />} />
       <Route path="/admin/login" element={<Login />} />
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Dashboard />} />

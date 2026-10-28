@@ -1,0 +1,9 @@
+[Unit]
+Description=IMMO DIASPO retention
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec uriel-immo-backend-1 python manage.py purge_expired_data
+UMask=0077
+Nice=10

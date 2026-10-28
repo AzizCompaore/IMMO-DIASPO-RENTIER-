@@ -1,0 +1,10 @@
+[Unit]
+Description=URIEL IMMO DIASPO database and document backup
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /srv/uriel-immo/current/deploy/backup.sh
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
