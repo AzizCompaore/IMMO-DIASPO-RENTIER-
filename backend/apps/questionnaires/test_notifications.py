@@ -11,28 +11,62 @@ from .models import RequestNotification, SessionStatus
 
 
 @override_settings(IMMO_NOTIFICATION_ENABLED=True,
-                   IMMO_NOTIFICATION_RECIPIENT="ops@example.invalid",
+                   IMMO_NOTIFICATION_RECIPIENT="finance@urielgroup.fr",
                    DEFAULT_FROM_EMAIL="sender@example.invalid",
                    EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
 class NotificationTests(TestCase):
-    def filled(self):
-        session, _ = services.create_session()
+    def filled(self, utm=None):
+        session, _ = services.create_session(utm=utm)
         for step, answers in enumerate(STEPS):
             session = services.save_step(session, step, answers, True)
         return session
 
-    def test_submit_and_worker_are_idempotent_and_message_is_minimal(self):
-        session = services.submit(self.filled())
+    def test_submit_email_contains_detailed_admin_record_and_is_idempotent(self):
+        session = services.submit(self.filled(utm={"utm_source": "newsletter", "utm_campaign": "octobre"}))
+        prospect = session.prospect
+        prospect.commercial_status = "contacted"
+        prospect.internal_notes = "Rappeler après 18 h."
+        prospect.save()
         services.submit(session)
         self.assertEqual(RequestNotification.objects.count(), 1)
         call_command("send_request_notifications")
         call_command("send_request_notifications")
         self.assertEqual(len(mail.outbox), 1)
-        self.assertEqual(mail.outbox[0].to, ["ops@example.invalid"])
-        self.assertIn(f"/admin/sessions/{session.pk}", mail.outbox[0].body)
-        self.assertNotIn(STEPS[3]["email"], mail.outbox[0].body)
-        self.assertNotIn(STEPS[1]["income"], mail.outbox[0].body)
+        message = mail.outbox[0]
+        self.assertEqual(message.to, ["finance@urielgroup.fr"])
+        self.assertIn(f"/admin/sessions/{session.pk}", message.body)
+        self.assertIn(STEPS[3]["email"], message.body)
+        self.assertIn(STEPS[1]["income"], message.body)
+        for step_answers in STEPS:
+            for value in step_answers.values():
+                self.assertIn("Oui" if value is True else "Non" if value is False else value, message.body)
+        self.assertIn("Statut commercial : Contacté", message.body)
+        self.assertIn("Rappeler après 18 h.", message.body)
+        self.assertIn("newsletter", message.body)
+        self.assertIn("octobre", message.body)
+        self.assertIn("recontact_commercial", message.body)
+        self.assertIn("Consentement", message.body)
+        self.assertIn("Ouverture du questionnaire", message.body)
+        self.assertIn(("text/html",), [alternative[1:] for alternative in message.alternatives])
+        html = message.alternatives[0][0]
+        self.assertIn("Réponses du questionnaire", html)
+        self.assertIn("Situation professionnelle", html)
+        self.assertIn("Rappeler après 18 h.", html)
+        self.assertIn("newsletter", html)
+        self.assertIn("Ouvrir la fiche dans l’administration", html)
         self.assertIsNotNone(RequestNotification.objects.get().sent_at)
+
+    def test_email_html_escapes_user_supplied_values(self):
+        steps = [dict(answers) for answers in STEPS]
+        steps[3]["first"] = "<script>alert(1)</script>"
+        session, _ = services.create_session()
+        for step, answers in enumerate(steps):
+            session = services.save_step(session, step, answers, True)
+        session = services.submit(session)
+        call_command("send_request_notifications")
+        html = mail.outbox[0].alternatives[0][0]
+        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
 
     def test_smtp_failure_does_not_lose_request_and_retries(self):
         session = services.submit(self.filled())

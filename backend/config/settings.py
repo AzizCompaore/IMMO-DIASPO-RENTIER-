@@ -121,9 +121,9 @@ ABANDON_AFTER_MINUTES = int(env("ABANDON_AFTER_MINUTES", "30"))   # inactivité 
 EXPIRE_AFTER_DAYS = int(env("EXPIRE_AFTER_DAYS", "30"))           # abandonné depuis N jours => expired
 CONSENT_TEXT_VERSION = env("CONSENT_TEXT_VERSION", "v0-a-valider-par-URIEL")
 
-# Transactional notifications contain a private dashboard link, not questionnaire answers.
-IMMO_NOTIFICATION_ENABLED = env_bool("IMMO_NOTIFICATION_ENABLED", False)
-IMMO_NOTIFICATION_RECIPIENT = env("IMMO_NOTIFICATION_RECIPIENT", "")
+# Full eligibility-request emails are enabled by default in production.
+IMMO_NOTIFICATION_ENABLED = env_bool("IMMO_NOTIFICATION_ENABLED", not DEBUG)
+IMMO_NOTIFICATION_RECIPIENT = "finance@urielgroup.fr"
 IMMO_PUBLIC_URL = env("IMMO_PUBLIC_URL", "https://immodiaspoinvest.urielgroup.fr").rstrip("/")
 EMAIL_BACKEND = env("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
 EMAIL_HOST = env("EMAIL_HOST", "")
