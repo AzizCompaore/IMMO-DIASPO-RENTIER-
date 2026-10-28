@@ -116,7 +116,7 @@ export default function Questionnaire() {
                   </div>
                   <p className="privacy">{CONFIG.demoMode
                     ? "Mode aperçu : ne saisissez pas de coordonnées réelles. Aucune réponse n’est envoyée ni conservée."
-                    : <>Vos réponses sont enregistrées au fil du questionnaire afin de vous permettre de le reprendre. Les mentions d'information définitives (finalité, durée de conservation, droits) seront publiées par URIEL GROUP.{" "}
+                    : <>Vos réponses sont enregistrées au fil du questionnaire afin de vous permettre de le reprendre. Les finalités, les durées de conservation et vos droits sont détaillés dans notre politique de confidentialité.{" "}
                       {CONFIG.privacyUrl ? <a href={CONFIG.privacyUrl} target="_blank" rel="noopener noreferrer">Politique de confidentialité</a> : null}</>}</p>
                 </div>}
 
