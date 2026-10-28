@@ -1,0 +1,40 @@
+name: Deploy IMMO DIASPO to Hostinger
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uriel-immo-production
+  cancel-in-progress: false
+  queue: max
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - name: Verify deployment boundary tests
+        run: python3 -m unittest discover -s deploy/automation -p 'test_*.py'
+      - name: Build the backend on GitHub
+        run: docker build --build-arg APP_REVISION="$GITHUB_SHA" -t "uriel-immo-backend:$GITHUB_SHA" -f deploy/backend.Dockerfile .
+      - name: Test the exact backend image without network or production data
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp             -v "$PWD/deploy/ci_tests.py:/tmp/ci_tests.py:ro"             "uriel-immo-backend:$GITHUB_SHA" python /tmp/ci_tests.py immo
+      - name: Test and build the frontend on GitHub
+        run: docker build --build-arg APP_REVISION="$GITHUB_SHA" -t "uriel-immo-web:$GITHUB_SHA" -f deploy/web.Dockerfile .
+      - name: Deliver only this application's tested images
+        env:
+          URIEL_DEPLOY_KEY: ${{ secrets.URIEL_DEPLOY_KEY }}
+          URIEL_KNOWN_HOSTS: ${{ vars.URIEL_KNOWN_HOSTS }}
+        run: python3 deploy/automation/send.py immo
+      - name: Verify the public release and preserve NOEMA
+        run: |
+          python3 deploy/automation/health.py https://immodiaspoinvest.urielgroup.fr immo "$GITHUB_SHA"
+          curl --fail --silent --show-error --retry 3 --output /dev/null https://laresidencenoema.com/

@@ -5,7 +5,7 @@ from django.utils import timezone
 
 from apps.prospects.models import ConsentRecord, Prospect
 from apps.tracking.models import EventType, TrackingEvent
-from .models import QuestionnaireResponse, QuestionnaireSession, SessionStatus
+from .models import QuestionnaireResponse, QuestionnaireSession, RequestNotification, SessionStatus
 from .schema import TOTAL_STEPS, normalize_phone, validate_step
 
 UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
@@ -112,6 +112,8 @@ def submit(session):
         log_event(session, EventType.SESSION_SUBMITTED, TOTAL_STEPS - 1)
     touch(session)
     session.save()
+    if settings.IMMO_NOTIFICATION_ENABLED:
+        RequestNotification.objects.get_or_create(session=session)
     return session
 
 

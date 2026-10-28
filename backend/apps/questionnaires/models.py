@@ -81,3 +81,13 @@ class QuestionnaireResponse(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["session", "field"], name="uniq_response_per_session_field")]
+
+
+class RequestNotification(models.Model):
+    """Durable email outbox; deleted with the request under its retention policy."""
+    session = models.OneToOneField(QuestionnaireSession, on_delete=models.CASCADE, related_name="notification")
+    created_at = models.DateTimeField(default=timezone.now)
+    next_attempt_at = models.DateTimeField(default=timezone.now, db_index=True)
+    attempts = models.PositiveIntegerField(default=0)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    last_error = models.CharField(max_length=80, blank=True)

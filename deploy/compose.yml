@@ -22,6 +22,7 @@ services:
     cpus: 0.25
     logging: *logging
   backend:
+    user: "10012:10012"
     image: uriel-immo-backend:${URIEL_RELEASE:-local}
     build: {context: .., dockerfile: deploy/backend.Dockerfile}
     restart: unless-stopped

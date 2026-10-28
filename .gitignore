@@ -6,3 +6,18 @@ __pycache__/
 db.sqlite3
 staticfiles/
 .venv/
+
+# Operator reports, credentials and backup exports never belong in this repository.
+.noema-access/
+.noema-backups/
+compte-rendu*.txt
+etat-deploiement*.txt
+verification-*-finale.json
+sauvegardes-finales.json
+dns-before.json
+*-dns-confirme.png
+*.dump
+*.bundle
+
+**/.env*
+!**/.env.example
