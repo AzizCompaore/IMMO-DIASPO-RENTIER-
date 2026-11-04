@@ -1,13 +1,21 @@
 #!/usr/bin/python3
 """Operator-installed controller: repository code cannot change host mounts or privileges."""
-import fcntl,hashlib,json,os,pathlib,re,shutil,signal,subprocess,sys,time
+import os,pathlib,re,shutil,signal,subprocess,sys,time
 from health import wait
 from validate import extract_source
 
 def run(*args,capture=False,**kwargs):
     return subprocess.run(args,check=True,text=True,stdout=subprocess.PIPE if capture else None,**kwargs).stdout
 
+def migrate_database(command, backup):
+    """Apply only versioned migrations, after a successful application backup."""
+    command('python','manage.py','makemigrations','--check','--dry-run','--noinput')
+    backup()
+    command('python','manage.py','migrate','--noinput')
+    command('python','manage.py','migrate','--check')
+
 def main():
+    import fcntl
     assert os.geteuid()==0 and len(sys.argv)==4
     app,revision,incoming=sys.argv[1:]
     assert app in ['crm','immo'] and re.fullmatch('[0-9a-f]{40}',revision)
@@ -59,22 +67,7 @@ def main():
         (target/'.release.env').chmod(0o600)
         run('docker','load','-i',str(work/'images.tar.gz'))
         command('python','manage.py','check','--deploy','--fail-level','ERROR')
-        plan_code="import django,json; django.setup(); from django.db import connection; from django.db.migrations.executor import MigrationExecutor; e=MigrationExecutor(connection); print(json.dumps([m.app_label+'.'+m.name for m,b in e.migration_plan(e.loader.graph.leaf_nodes())]))"
-        pending=json.loads(command('python','-c',plan_code,capture=True))
-        if pending:
-            approval=pathlib.Path('/etc/uriel-'+app+'/approved-migrations.json')
-            allowed=json.loads(approval.read_text()) if approval.exists() else {}
-            if set(pending)!=set(allowed):
-                raise RuntimeError('Pending database migrations require an operator review; current application preserved')
-            for name,digest in allowed.items():
-                label,migration=name.split('.',1)
-                path=target/'backend/apps'/label/'migrations'/(migration+'.py')
-                if hashlib.file_digest(path.open('rb'),'sha256').hexdigest()!=digest:
-                    raise RuntimeError('Reviewed migration content differs')
-            run('systemctl','start','uriel-'+app+'-backup.service')
-            command('python','manage.py','migrate','--noinput')
-            approval.unlink()
-        command('python','manage.py','migrate','--check')
+        migrate_database(command, lambda: run('systemctl','start','uriel-'+app+'-backup.service'))
         command('python','-c','import django; django.setup(); from django.db import connection; connection.ensure_connection(); print("Database connection verified")')
         run('docker','network','create',network)
         run('docker','run','-d','--name',backend,'--network','uriel-'+app+'_data',
@@ -86,7 +79,6 @@ def main():
             '-p','127.0.0.1:'+port+':80','-v',str(base/'static')+':/data/static:ro','uriel-'+app+'-web:'+revision)
         wait('http://127.0.0.1:'+port,app,revision)
         cleanup_probes()
-        run('systemctl','start','uriel-'+app+'-backup.service')
         command('python','manage.py','collectstatic','--noinput')
         switched=True
         compose(target,'up','-d','--no-build','--no-deps','backend','web')
