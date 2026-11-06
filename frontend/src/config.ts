@@ -7,7 +7,7 @@ export const CONFIG = {
   logoUrl: `${import.meta.env.BASE_URL}images/LOGO%20Uriel%20groupe.jpg`,
   videoUrl: v(import.meta.env.VITE_VIDEO_URL) || `${import.meta.env.BASE_URL}images/video%20premi%C3%A8re%20page.mp4`,
   thankYouVideoUrl: v(import.meta.env.VITE_THANKYOU_VIDEO_URL) || `${import.meta.env.BASE_URL}images/VIDEO%20derni%C3%A8re%20page.mp4`,
-  whatsappGroupUrl: v(import.meta.env.VITE_WHATSAPP_GROUP_URL),
+  whatsappGroupUrl: v(import.meta.env.VITE_WHATSAPP_GROUP_URL) || "https://chat.whatsapp.com/Koe06vLE2TV7zLr8DTptI8?s=sw&p=a&iam=2",
   legalUrl: v(import.meta.env.VITE_LEGAL_URL) || "/mentions-legales",
   privacyUrl: v(import.meta.env.VITE_PRIVACY_URL) || "/confidentialite",
   cookiesUrl: v(import.meta.env.VITE_COOKIES_URL) || "/cookies",
