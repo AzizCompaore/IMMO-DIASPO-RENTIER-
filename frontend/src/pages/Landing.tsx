@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { CONFIG } from "../config";
 import VideoEmbed from "../components/VideoEmbed";
 import { LegalLink } from "../components/LegalLinks";
+import { openCookieSettings } from "../components/CookieConsent";
 import "../styles/landing.css";
 
 const Icon = ({ id, className = "ico" }: { id: string; className?: string }) => <svg className={className} aria-hidden="true"><use href={`#${id}`} /></svg>;
@@ -93,7 +94,9 @@ export default function Landing() {
         <nav className="foot-links" aria-label="Informations légales">
           <LegalLink href={CONFIG.legalUrl}>Mentions légales</LegalLink>
           <LegalLink href={CONFIG.privacyUrl}>Politique de confidentialité</LegalLink>
+          <LegalLink href={CONFIG.cookiesUrl}>Politique de cookies</LegalLink>
           <LegalLink href={CONFIG.termsUrl}>Conditions d'utilisation</LegalLink>
+          <button className="cookie-settings-link" type="button" onClick={openCookieSettings}>Gérer les cookies</button>
         </nav>
       </div></footer>
     </div>

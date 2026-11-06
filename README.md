@@ -44,8 +44,11 @@ docker compose exec backend python manage.py createsuperuser
 ```
 Services : `db`, `backend` (Gunicorn), `scheduler` (abandons toutes les 5 min), `web` (Nginx + React). Sauvegardes : planifier `pg_dump` (non automatisé).
 
+## Déploiement automatique de production
+Chaque push sur `main` lance `.github/workflows/deploy-hostinger.yml` : les tests sont exécutés, les images backend et frontend sont construites et déployées sur https://immodiaspoinvest.urielgroup.fr, puis la publication est vérifiée. Le workflow utilise le secret `URIEL_DEPLOY_KEY` et la variable `URIEL_KNOWN_HOSTS` configurés dans le dépôt GitHub.
+
 ## GitHub Pages
-Le frontend statique est publié automatiquement sur https://azizcompaore.github.io/IMMO-DIASPO-RENTIER-/ à chaque push sur `main`. Le mode aperçu conserve le parcours et la page de remerciement du frontend local, y compris la vidéo suivie par Git LFS ; aucune réponse n'est enregistrée ni envoyée, et la page de remerciement l'indique. Pour afficher le vrai lien WhatsApp, définir la variable de dépôt GitHub Actions `VITE_WHATSAPP_GROUP_URL`, comme pour le `.env` local. Pour activer les demandes réelles, déployer Django et PostgreSQL, retirer le mode aperçu du workflow Pages, définir `VITE_API_BASE` avec l'URL publique de l'API (par exemple `https://api.example.com/api/v1`), puis autoriser l'origine Pages dans `CORS_ALLOWED_ORIGINS`. L'authentification de l'administration nécessite également une configuration compatible avec les cookies inter-origines.
+Le frontend statique peut aussi être publié manuellement en lançant `deploy-pages.yml` depuis l'onglet Actions. Le mode aperçu conserve le parcours et la page de remerciement du frontend local, y compris la vidéo suivie par Git LFS ; aucune réponse n'est enregistrée ni envoyée, et la page de remerciement l'indique. Pour afficher le vrai lien WhatsApp, définir la variable de dépôt GitHub Actions `VITE_WHATSAPP_GROUP_URL`, comme pour le `.env` local. Pour activer les demandes réelles sur Pages, déployer Django et PostgreSQL, retirer le mode aperçu du workflow Pages, définir `VITE_API_BASE` avec l'URL publique de l'API (par exemple `https://api.example.com/api/v1`), puis autoriser l'origine Pages dans `CORS_ALLOWED_ORIGINS`. L'authentification de l'administration nécessite également une configuration compatible avec les cookies inter-origines.
 
 ## Tests
 `cd backend && DB_ENGINE=sqlite DJANGO_DEBUG=1 python manage.py test` · `cd frontend && npm test`.

@@ -2,6 +2,7 @@ import { Navigate } from "react-router-dom";
 import { CONFIG, isWhatsappUrl } from "../config";
 import VideoEmbed from "../components/VideoEmbed";
 import { LegalLink } from "../components/LegalLinks";
+import { openCookieSettings } from "../components/CookieConsent";
 import "../styles/thankyou.css";
 
 function Whatsapp() {
@@ -44,7 +45,7 @@ export default function ThankYou() {
         </div></section>
         {isWhatsappUrl(CONFIG.whatsappGroupUrl) && <section className="closing container"><div className="banner"><h2>Votre projet immobilier avance. Ne manquez pas la prochaine étape.</h2><p>Rejoignez dès maintenant notre groupe WhatsApp d'accueil pour poursuivre votre parcours.</p><Whatsapp /></div></section>}
       </main>
-      <footer className="footer"><div className="container"><span>© 2026 Uriel Group / IMMO DIASPO RENTIER · Tous droits réservés.</span><nav aria-label="Liens légaux"><LegalLink href={CONFIG.legalUrl}>Mentions légales</LegalLink><LegalLink href={CONFIG.privacyUrl}>Confidentialité</LegalLink></nav></div></footer>
+      <footer className="footer"><div className="container"><span>© 2026 Uriel Group / IMMO DIASPO RENTIER · Tous droits réservés.</span><nav aria-label="Liens légaux"><LegalLink href={CONFIG.legalUrl}>Mentions légales</LegalLink><LegalLink href={CONFIG.privacyUrl}>Confidentialité</LegalLink><LegalLink href={CONFIG.cookiesUrl}>Politique de cookies</LegalLink><button className="cookie-settings-link" type="button" onClick={openCookieSettings}>Gérer les cookies</button></nav></div></footer>
     </div>
   );
 }

@@ -10,6 +10,7 @@ export const CONFIG = {
   whatsappGroupUrl: v(import.meta.env.VITE_WHATSAPP_GROUP_URL),
   legalUrl: v(import.meta.env.VITE_LEGAL_URL) || "/mentions-legales",
   privacyUrl: v(import.meta.env.VITE_PRIVACY_URL) || "/confidentialite",
+  cookiesUrl: v(import.meta.env.VITE_COOKIES_URL) || "/cookies",
   termsUrl: v(import.meta.env.VITE_TERMS_URL) || "/conditions-utilisation",
   questionnairePath: "/questionnaire",
 };
