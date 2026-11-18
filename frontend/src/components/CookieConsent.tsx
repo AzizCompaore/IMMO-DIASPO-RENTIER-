@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "uriel-cookie-consent-v1";
 const SETTINGS_EVENT = "uriel:manage-cookies";
+export const CONSENT_UPDATED_EVENT = "uriel:cookie-consent-updated";
 const CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000;
 
 type Preferences = { analytics: boolean; advertising: boolean };
@@ -29,6 +30,18 @@ function parsePreferences(value: string): SavedPreferences | null {
   };
 }
 
+export function readSavedPreferences(): SavedPreferences | null {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  if (!stored) return null;
+  const preferences = parsePreferences(stored);
+  if (
+    !preferences ||
+    preferences.savedAt > Date.now() ||
+    Date.now() - preferences.savedAt >= CONSENT_TTL_MS
+  ) return null;
+  return preferences;
+}
+
 export default function CookieConsent() {
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
   const [customizing, setCustomizing] = useState(false);
@@ -43,21 +56,13 @@ export default function CookieConsent() {
     };
     window.addEventListener(SETTINGS_EVENT, openSettings);
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (!stored) {
-        setIsOpen(true);
+      const preferences = readSavedPreferences();
+      if (preferences) {
+        setAnalytics(preferences.analytics);
+        setAdvertising(preferences.advertising);
+        setIsOpen(false);
       } else {
-        const preferences = parsePreferences(stored);
-        const valid = preferences &&
-          preferences.savedAt <= Date.now() &&
-          Date.now() - preferences.savedAt < CONSENT_TTL_MS;
-        if (valid) {
-          setAnalytics(preferences.analytics);
-          setAdvertising(preferences.advertising);
-          setIsOpen(false);
-        } else {
-          setIsOpen(true);
-        }
+        setIsOpen(true);
       }
     } catch (error) {
       console.error("Impossible de lire les préférences de cookies.", error);
@@ -75,6 +80,7 @@ export default function CookieConsent() {
       setAdvertising(preferences.advertising);
       setStorageError("");
       setIsOpen(false);
+      window.dispatchEvent(new Event(CONSENT_UPDATED_EVENT));
     } catch (error) {
       console.error("Impossible d’enregistrer les préférences de cookies.", error);
       setStorageError("Impossible d'enregistrer votre choix sur cet appareil. Veuillez vérifier les paramètres de stockage de votre navigateur et réessayer.");

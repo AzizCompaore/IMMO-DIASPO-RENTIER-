@@ -8,6 +8,7 @@ import Dashboard from "./pages/admin/Dashboard";
 import SessionDetail from "./pages/admin/SessionDetail";
 import Legal from "./pages/Legal";
 import CookieConsent from "./components/CookieConsent";
+import MetaPixel from "./components/MetaPixel";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<div className="notice"><p>Page introuvable.</p><Link to="/">Retour à l'accueil</Link></div>} />
       </Routes>
+      <MetaPixel />
       <CookieConsent />
     </>
   );
