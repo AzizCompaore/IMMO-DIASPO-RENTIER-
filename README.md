@@ -60,7 +60,7 @@ Le frontend statique peut aussi être publié manuellement en lançant `deploy-p
 
 ## Statuts
 Questionnaire : `in_progress → abandoned` (inactivité > `ABANDON_AFTER_MINUTES`) · `abandoned → in_progress` (reprise) · `→ submitted` · `abandoned → expired` (après `EXPIRE_AFTER_DAYS`) · `→ invalidated`. `submitted`, `expired`, `invalidated` sont définitifs. L'abandon ne modifie pas `last_activity_at`.
-Commercial (sur `Prospect`, distinct) : Nouveau, À contacter, Contacté, En qualification, Qualifié, Non retenu, Converti ; modifications journalisées (`AuditLog`). Un questionnaire terminé n'est jamais automatiquement « Qualifié ».
+Commercial (sur `Prospect`, distinct) : Nouveau, À contacter, Contacté, En qualification, Qualifié, Numero Incorrect, Non retenu, Converti ; modifications journalisées (`AuditLog`). Un questionnaire terminé n'est jamais automatiquement « Qualifié ».
 
 ## Anonyme vs identifié
 Le `Prospect` n'est créé qu'à la soumission validée avec consentement (`ConsentRecord` : version du texte, date). Avant, les coordonnées partielles sont de simples réponses techniques, visibles du personnel mais jamais exportées. Aucune IP ni empreinte navigateur ; seuls les UTM sont conservés.

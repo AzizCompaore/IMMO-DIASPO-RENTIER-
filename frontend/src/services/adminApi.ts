@@ -56,7 +56,7 @@ export const updateProspect = (id: string, body: { commercial_status?: string; i
   request<{ commercial_status: string; internal_notes: string }>(`/admin/prospects/${id}/`, { method: "PATCH", body });
 
 export const SESSION_STATUS: Record<string, string> = { in_progress: "En cours", abandoned: "Abandonné", submitted: "Soumis", expired: "Expiré", invalidated: "Invalidé" };
-export const COMMERCIAL_STATUS: Record<string, string> = { new: "Nouveau", to_contact: "À contacter", contacted: "Contacté", qualifying: "En qualification", qualified: "Qualifié", rejected: "Non retenu", converted: "Converti" };
+export const COMMERCIAL_STATUS: Record<string, string> = { new: "Nouveau", to_contact: "À contacter", contacted: "Contacté", qualifying: "En qualification", qualified: "Qualifié", numero_incorrect: "Numero Incorrect", rejected: "Non retenu", converted: "Converti" };
 export const FIELD_LABELS: Record<string, string> = {
   country: "Pays de résidence", otherCountry: "Autre pays", employment: "Situation professionnelle", family: "Situation familiale", housing: "Logement",
   income: "Revenus mensuels nets", savings: "Épargne", budget: "Montant à financer", deposit: "Apport", horizon: "Délai d'acquisition",

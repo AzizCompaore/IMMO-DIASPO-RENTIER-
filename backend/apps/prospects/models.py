@@ -9,6 +9,7 @@ class CommercialStatus(models.TextChoices):
     CONTACTED = "contacted", "Contacté"
     QUALIFYING = "qualifying", "En qualification"
     QUALIFIED = "qualified", "Qualifié"
+    INCORRECT_NUMBER = "numero_incorrect", "Numero Incorrect"
     REJECTED = "rejected", "Non retenu"
     CONVERTED = "converted", "Converti"
 

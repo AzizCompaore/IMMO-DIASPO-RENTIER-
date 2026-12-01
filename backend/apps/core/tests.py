@@ -239,6 +239,10 @@ class AdminApiTests(Base):
         p = Prospect.objects.get(pk=pid)
         self.assertEqual(p.commercial_status, "to_contact")
         self.assertEqual(AuditLog.objects.filter(prospect=p, action="commercial_status", old_value="new", new_value="to_contact").count(), 1)
+        response = self.as_user(self.sales).patch(url, {"commercial_status": "numero_incorrect"}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["commercial_status"], "numero_incorrect")
+        self.assertEqual(Prospect.objects.get(pk=pid).get_commercial_status_display(), "Numero Incorrect")
         self.assertEqual(QuestionnaireSession.objects.get(pk=self.sid_done).status, "submitted")  # statuts distincts
 
     def test_client_pdf_is_admin_only_and_contains_only_submitted_prospects(self):
